@@ -20,6 +20,8 @@ import (
 	"github.com/testcontainers/testcontainers-go"
 	mysqltest "github.com/testcontainers/testcontainers-go/modules/mysql"
 	"github.com/testcontainers/testcontainers-go/modules/postgres"
+
+	myplugins "github.com/knaka/db-utils/bob/plugins"
 )
 
 const (
@@ -58,7 +60,7 @@ func RunPostgres(ctx context.Context, state *gen.State[any], config Config, plug
 
 	plugins := plugins.Setup[any, any, psqlDriver.IndexExtra](pluginsConfig, gen.PSQLTemplates)
 
-	// TODO
+	plugins = append(plugins, &myplugins.SwaggestEnumsPlugin[any]{})
 
 	return gen.Run(ctx, state, d, plugins...)
 }
