@@ -1,0 +1,26 @@
+diff -uNr ./.bob/gen/bobgen-sql/driver/sql.go ./cmd/bobgen-sql/driver/sql.go
+--- ./.bob/gen/bobgen-sql/driver/sql.go	2026-08-31 10:17:58
++++ ./cmd/bobgen-sql/driver/sql.go	2026-08-31 10:15:45
+@@ -58,6 +58,8 @@
+ 
+ 	plugins := plugins.Setup[any, any, psqlDriver.IndexExtra](pluginsConfig, gen.PSQLTemplates)
+ 
++	// TODO
++
+ 	return gen.Run(ctx, state, d, plugins...)
+ }
+ 
+diff -uNr ./.bob/gen/bobgen-sql/main.go ./cmd/bobgen-sql/main.go
+--- ./.bob/gen/bobgen-sql/main.go	2026-08-31 10:17:58
++++ ./cmd/bobgen-sql/main.go	2026-08-31 10:14:54
+@@ -9,8 +9,9 @@
+ 
+ 	"github.com/stephenafamo/bob/gen"
+ 	helpers "github.com/stephenafamo/bob/gen/bobgen-helpers"
+-	"github.com/stephenafamo/bob/gen/bobgen-sql/driver"
+ 	"github.com/urfave/cli/v2"
++
++	"github.com/knaka/db-utils/cmd/bobgen-sql/driver"
+ )
+ 
+ func main() {

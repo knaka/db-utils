@@ -1,0 +1,38 @@
+{
+  "libraries": [
+    {
+      "name": "bob",
+      "repo": "git@github.com:stephenafamo/bob.git",
+      "paths": [
+        "gen/bobgen-sql"
+      ],
+      "dest": "./.bob",
+      "branch": "main",
+      "fetched_at": "2026-08-31T10:17:58+0900",
+      "commit": "519ac21d87f019211eb6f004712a8386392b80ca"
+    },
+    {
+      "name": "src",
+      "repo": "git@github.com:knaka/src.git",
+      "paths": [
+        ".shellcheckrc",
+        ".lib/build.sh",
+        ".lib/utils.sh",
+        ".mise/tasks/tasks/expand.sh",
+        ".mise/tasks/bootstrap/generate.sh",
+        ".config/mise/conf.d/msys2.toml",
+        ".claude/skills/mise",
+        ".claude/skills/mise-msys2",
+        ".claude/skills/shell-script-grammar",
+        "mise",
+        "mise.cmd",
+        "task",
+        "task.cmd"
+      ],
+      "dest": ".",
+      "branch": "main",
+      "commit": "5e06175ee3e153a872413e6e47b784ec2107585f",
+      "fetched_at": "2026-08-31T16:31:00+0900"
+    }
+  ]
+}

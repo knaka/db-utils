@@ -1,0 +1,7 @@
+[settings]
+task.output = "interleave"
+idiomatic_version_file_enable_tools = ['go']
+
+[env]
+MISE_BIN = "{{ mise_bin }}"
+MISE_PID = "{{ mise_pid }}"
