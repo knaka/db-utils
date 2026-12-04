@@ -1,7 +1,15 @@
+include = [
+  "git::https://github.com/knaka/src.git//.mise/conf.d/msys2.toml?ref=v0.9.4"
+]
+
 [settings]
 task.output = "interleave"
-idiomatic_version_file_enable_tools = ['go']
+idiomatic_version_file_enable_tools = [
+  'go'
+]
 
-[env]
-MISE_BIN = "{{ mise_bin }}"
-MISE_PID = "{{ mise_pid }}"
+[tasks."bootstrap:generate"]
+file = "https://raw.githubusercontent.com/knaka/src/v0.9.3/.mise/tasks/bootstrap/generate.sh"
+
+[tasks."funcs:bind"]
+file = "https://raw.githubusercontent.com/knaka/src/v0.9.3/.mise/tasks/funcs/bind.sh"
