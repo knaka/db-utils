@@ -6,13 +6,13 @@ import (
 	"github.com/stephenafamo/bob/gen"
 )
 
-type SwaggestEnumsPlugin[C any] struct{}
+type EnumsJSONSchemaPlugin[C any] struct{}
 
-func (SwaggestEnumsPlugin[C]) Name() string {
+func (EnumsJSONSchemaPlugin[C]) Name() string {
 	return "enums-jsonschema"
 }
 
-func (m SwaggestEnumsPlugin[C]) PlugState(state *gen.State[C]) error {
+func (m EnumsJSONSchemaPlugin[C]) PlugState(state *gen.State[C]) error {
 	for _, output := range state.Outputs {
 		if output.Key == "enums" {
 			template, _ := fs.Sub(templates, "templates/enums-jsonschema")

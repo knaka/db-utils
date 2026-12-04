@@ -60,7 +60,7 @@ func RunPostgres(ctx context.Context, state *gen.State[any], config Config, plug
 
 	plugins := plugins.Setup[any, any, psqlDriver.IndexExtra](pluginsConfig, gen.PSQLTemplates)
 
-	plugins = append(plugins, &myplugins.SwaggestEnumsPlugin[any]{})
+	plugins = append(plugins, &myplugins.EnumsJSONSchemaPlugin[any]{})
 
 	return gen.Run(ctx, state, d, plugins...)
 }
