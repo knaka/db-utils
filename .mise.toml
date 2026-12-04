@@ -3,6 +3,7 @@ include = [
 ]
 
 [settings]
+experimental = true
 task.output = "interleave"
 idiomatic_version_file_enable_tools = [
   'go'
@@ -16,3 +17,8 @@ file = "https://raw.githubusercontent.com/knaka/src/v0.9.3/.mise/tasks/bootstrap
 
 [tasks."funcs:bind"]
 file = "https://raw.githubusercontent.com/knaka/src/v0.9.3/.mise/tasks/funcs/bind.sh"
+
+[task_config]
+includes = [
+  "zip::https://github.com/knaka/src/releases/download/v0.9.6/mise-tasks-shpp-bash.zip",
+]
