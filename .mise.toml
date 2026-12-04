@@ -8,6 +8,9 @@ idiomatic_version_file_enable_tools = [
   'go'
 ]
 
+[deps.go]
+auto = true
+
 [tasks."bootstrap:generate"]
 file = "https://raw.githubusercontent.com/knaka/src/v0.9.3/.mise/tasks/bootstrap/generate.sh"
 
