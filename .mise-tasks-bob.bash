@@ -22,6 +22,6 @@ task_bob__diff__update() {
 
 # Apply Bob cmd diff to the original source.
 task_bob__diff__apply() {
-  cp -r ./.bob/gen/bobgen-sql/ ./cmd/bobgen-sql/
+  cp -R ./.bob/gen/bobgen-sql/. ./cmd/bobgen-sql/
   patch -p0 <./.diffs/bobgen-sql.diff
 }
