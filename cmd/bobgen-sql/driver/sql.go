@@ -20,6 +20,7 @@ import (
 	"github.com/testcontainers/testcontainers-go"
 	mysqltest "github.com/testcontainers/testcontainers-go/modules/mysql"
 	"github.com/testcontainers/testcontainers-go/modules/postgres"
+	"github.com/testcontainers/testcontainers-go/wait"
 
 	myplugins "github.com/knaka/db-utils/bob/plugins"
 )
@@ -72,7 +73,11 @@ func getPsqlDriver(ctx context.Context, config Config) (psqlDriver.Interface, er
 
 	postgresContainer, err := postgres.Run(
 		ctx, config.DriverImage,
-		postgres.BasicWaitStrategies(),
+		testcontainers.WithAdditionalWaitStrategy(
+			wait.ForLog("database system is ready to accept connections").WithOccurrence(2),
+			// Dockless containers lack /proc/net/tcp*, which the internal check inspects, so skip it.
+			wait.ForListeningPort("5432/tcp").SkipInternalCheck(),
+		),
 		testcontainers.WithLogger(log.New(io.Discard, "", log.LstdFlags)),
 	)
 	if err != nil {
